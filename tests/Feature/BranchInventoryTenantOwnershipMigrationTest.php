@@ -122,14 +122,23 @@ class BranchInventoryTenantOwnershipMigrationTest extends TestCase
             $this->assertSame($expectedHash, hash('sha256', json_encode($rows, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES)), $table . ' business fields changed');
         }
 
-        foreach ([
-            ['branches', 'branches_name_unique'],
-            ['inventory_types', 'inventory_types_name_unique'],
-        ] as [$table, $index]) {
-            $this->assertTrue($db->table('information_schema.STATISTICS')
-                ->where('TABLE_SCHEMA', self::DATABASE)->where('TABLE_NAME', $table)->where('INDEX_NAME', $index)
-                ->where('NON_UNIQUE', 0)->exists());
-        }
+        $this->assertTrue($db->table('information_schema.STATISTICS')
+            ->where('TABLE_SCHEMA', self::DATABASE)->where('TABLE_NAME', 'branches')
+            ->where('INDEX_NAME', 'branches_name_unique')->where('NON_UNIQUE', 0)->exists());
+        $this->assertFalse($db->table('information_schema.STATISTICS')
+            ->where('TABLE_SCHEMA', self::DATABASE)->where('TABLE_NAME', 'inventory_types')
+            ->where('INDEX_NAME', 'inventory_types_name_unique')->exists());
+        $this->assertSame(
+            ['business_id', 'name'],
+            $db->table('information_schema.STATISTICS')
+                ->where('TABLE_SCHEMA', self::DATABASE)
+                ->where('TABLE_NAME', 'inventory_types')
+                ->where('INDEX_NAME', 'inventory_types_business_name_unique')
+                ->where('NON_UNIQUE', 0)
+                ->orderBy('SEQ_IN_INDEX')
+                ->pluck('COLUMN_NAME')
+                ->all()
+        );
 
         foreach ([
             ['inventories_type_id_foreign', 'type_id', 'inventory_types', 'SET NULL', 'RESTRICT'],

@@ -184,8 +184,12 @@ class ReportDataSeeder extends Seeder
     {
         $types = [];
         foreach (['Building Materials', 'Office Supplies'] as $name) {
-            $this->upsert('inventory_types', ['name' => $name], []);
-            $types[$name] = $this->id('inventory_types', ['name' => $name]);
+            $this->upsert('inventory_types', ['business_id' => 1, 'name' => $name], [
+                'tenant_id' => 1,
+                'business_id' => 1,
+                'name' => $name,
+            ]);
+            $types[$name] = $this->id('inventory_types', ['business_id' => 1, 'name' => $name]);
         }
 
         return $types;

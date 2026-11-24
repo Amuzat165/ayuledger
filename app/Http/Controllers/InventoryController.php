@@ -84,7 +84,10 @@ class InventoryController extends Controller
         $typeId = $request->input('type_id');
         $newType = $request->input('new_type');
 
-        if (!$typeId && $newType && InventoryType::withTrashed()->where('name', $newType)->exists()) {
+        if (!$typeId && $newType && InventoryType::withoutGlobalScopes()->withTrashed()
+            ->where('business_id', $tenantId)
+            ->where('name', $newType)
+            ->exists()) {
             return redirect()->back()->withErrors(['new_type' => 'Inventory type already exists.'])->withInput();
         }
 
@@ -92,6 +95,7 @@ class InventoryController extends Controller
             if (!$typeId && $newType) {
                 $type = new InventoryType(['name' => $newType]);
                 $type->tenant_id = $tenantId;
+                $type->business_id = $tenantId;
                 $type->save();
                 $typeId = $type->id;
             }
@@ -150,7 +154,10 @@ class InventoryController extends Controller
         $typeId = $request->input('type_id');
 
         if (!$typeId && $request->input('new_type')) {
-            if (InventoryType::withTrashed()->where('name', $request->input('new_type'))->exists()) {
+            if (InventoryType::withoutGlobalScopes()->withTrashed()
+                ->where('business_id', $tenantId)
+                ->where('name', $request->input('new_type'))
+                ->exists()) {
                 return redirect()->back()->withErrors(['new_type' => 'Inventory type already exists.'])->withInput();
             }
         }
@@ -159,6 +166,7 @@ class InventoryController extends Controller
             if (!$typeId && $request->input('new_type')) {
                 $type = new InventoryType(['name' => $request->input('new_type')]);
                 $type->tenant_id = $tenantId;
+                $type->business_id = $tenantId;
                 $type->save();
                 $typeId = $type->id;
             }

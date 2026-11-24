@@ -265,7 +265,7 @@ class InventoryTenantIsolationTest extends TestCase
         $this->assertSame($originalTypeId, (int) $item->fresh()->type_id);
     }
 
-    public function test_controller_created_type_uses_active_tenant_and_global_name_uniqueness(): void
+    public function test_inventory_type_names_are_unique_per_business(): void
     {
         $name = 'Controller-owned type ' . bin2hex(random_bytes(6));
         $payload = $this->payload($this->branch, $this->type);
@@ -274,16 +274,35 @@ class InventoryTenantIsolationTest extends TestCase
 
         $this->post(route('inventories.store'), $payload)->assertRedirect(route('inventories.index'));
 
-        $createdType = InventoryType::where('name', $name)->firstOrFail();
+        $createdType = InventoryType::withoutGlobalScopes()
+            ->where('tenant_id', $this->tenant->id)
+            ->where('name', $name)
+            ->firstOrFail();
         $createdInventory = Inventory::where('description', $payload['description'])->firstOrFail();
         $this->assertSame((int) $this->tenant->id, (int) $createdType->tenant_id);
+        $this->assertSame((int) $this->tenant->id, (int) $createdType->business_id);
         $this->assertSame((int) $createdType->id, (int) $createdInventory->type_id);
 
-        $duplicate = $this->payload($this->branch, $this->type);
-        $duplicate['type_id'] = '';
-        $duplicate['new_type'] = $this->foreignType->name;
-        $this->post(route('inventories.store'), $duplicate)->assertSessionHasErrors('new_type');
-        $this->assertSame(0, Inventory::where('description', $duplicate['description'])->count());
+        $sameBusinessDuplicate = $this->payload($this->branch, $this->type);
+        $sameBusinessDuplicate['type_id'] = '';
+        $sameBusinessDuplicate['new_type'] = $this->type->name;
+        $this->post(route('inventories.store'), $sameBusinessDuplicate)->assertSessionHasErrors('new_type');
+        $this->assertSame(0, Inventory::where('description', $sameBusinessDuplicate['description'])->count());
+
+        $foreignBusinessName = $this->payload($this->branch, $this->type);
+        $foreignBusinessName['type_id'] = '';
+        $foreignBusinessName['new_type'] = $this->foreignType->name;
+        $this->post(route('inventories.store'), $foreignBusinessName)->assertRedirect(route('inventories.index'));
+
+        $sameNameTypes = InventoryType::withoutGlobalScopes()
+            ->where('name', $this->foreignType->name)
+            ->orderBy('business_id')
+            ->get();
+        $this->assertCount(2, $sameNameTypes);
+        $this->assertSame(
+            [$this->tenant->id, $this->foreignTenant->id],
+            $sameNameTypes->pluck('business_id')->map(function ($id) { return (int) $id; })->sort()->values()->all()
+        );
     }
 
     public function test_list_does_not_expose_foreign_branch_or_type_relationships(): void
@@ -429,6 +448,7 @@ class InventoryTenantIsolationTest extends TestCase
     {
         $type = new InventoryType(['name' => $name]);
         $type->tenant_id = $tenant->id;
+        $type->business_id = $tenant->id;
         $type->save();
 
         return $type;
