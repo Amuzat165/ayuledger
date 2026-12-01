@@ -49,7 +49,7 @@ Statement of Changes in Equity
                                 </div>
                                 <div class="col-lg-4 col-md-4 col-sm-12 col-xs-12">
                                     <h2 class="card-inside-title">{{ __('Period Start') }}</h2>
-                                    <div class="input-daterange input-group" id="bs_datepicker_range_container">
+                                    <div class="input-daterange input-group" id="equity_start_period_range">
                                         <div class="form-line">
                                             <input autocomplete="off" name="start_from" type="text" class="form-control"
                                                 placeholder="{{ __('Start Date...') }}">
@@ -63,7 +63,7 @@ Statement of Changes in Equity
                                 </div>
                                 <div class="col-lg-4 col-md-4 col-sm-12 col-xs-12">
                                     <h2 class="card-inside-title">{{ __('Period End') }}</h2>
-                                    <div class="input-daterange input-group" id="bs_datepicker_range_container1">
+                                    <div class="input-daterange input-group" id="equity_end_period_range">
                                         <div class="form-line">
                                             <input autocomplete="off" name="end_from" type="text" class="form-control"
                                                 placeholder="{{ __('Start Date...') }}">
@@ -112,6 +112,14 @@ Statement of Changes in Equity
 <script src="{{ asset('asset/plugins/autosize/autosize.js') }}"></script>
 <script src="{{ asset('asset/js/pages/forms/basic-form-elements.js') }}"></script>
 <script>
+    $(function () {
+        $('#equity_start_period_range, #equity_end_period_range').datepicker({
+            autoclose: true,
+            container: 'body',
+            format: 'yyyy-mm-dd'
+        });
+    });
+
     @if (Session::has('success'))
             toastr["success"]('{{ __(Session::get('success')) }}');
         @endif
