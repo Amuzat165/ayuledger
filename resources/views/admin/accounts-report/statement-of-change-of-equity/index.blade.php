@@ -24,7 +24,6 @@ Statement of Changes in Equity
                 <div class="card">
                     <div class="header bg-cyan">
                         <h2>
-                            {{ __('Branch Wise Report') }}
                             <small>{{ __('Track equity movements and changes') }}</small>
                         </h2>
                     </div>
