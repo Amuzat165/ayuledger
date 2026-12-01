@@ -48,10 +48,10 @@ class IncomeExpenseTypeController extends Controller
      */
     public function store(Request $request)
     {
-        $request->validate([
-            'name' => 'required|string|unique:income_expense_types',
-            'code' => 'required|string|unique:income_expense_types',
-        ]);
+        // $request->validate([
+        //     'name' => 'required|string|unique:income_expense_types',
+        //     'code' => 'required|string|unique:income_expense_types',
+        // ]);
         $this->parentModel::create([
             'name' => $request->name,
             'code' => $request->code,
