@@ -44,11 +44,16 @@ class LoginController extends Controller
     {
         $isSuperAdmin = strcasecmp($user->email, config('app.super_admin_email', 'admin@gmail.com')) === 0
             || ($user->role && strcasecmp($user->role->name, 'Super Admin') === 0);
+        $isTenantUser = $user->isTenantUser();
 
-        if (!$isSuperAdmin && !$user->email_verified_at) {
+        if (!$isSuperAdmin && !$isTenantUser && !$user->email_verified_at) {
             auth()->logout();
             $request->session()->put('email_verification_user_id', $user->id);
             return redirect()->route('verification.notice')->with('status', 'Please verify your email before continuing.');
+        }
+
+        if ($isTenantUser) {
+            return redirect()->route('dashboard');
         }
 
         $business = $user->business;

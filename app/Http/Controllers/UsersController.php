@@ -102,6 +102,8 @@ class UsersController extends Controller
                 'name' => $request->name,
                 'email' => $request->email,
                 'password' => bcrypt($request->password),
+                'email_verified_at' => now(),
+                'is_tenant_user' => true,
                 'role_manage_id' => $request->role_manage_id,
                 'business_id' => $tenantId,
             ]);

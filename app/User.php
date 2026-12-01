@@ -24,6 +24,8 @@ class User extends Authenticatable
         'name',
         'email',
         'password',
+        'email_verified_at',
+        'is_tenant_user',
         'role_manage_id',
         'language_id',
         'create_by',
@@ -42,6 +44,15 @@ class User extends Authenticatable
     ];
 
     protected $dates = ['deleted_at', 'email_verification_expires_at'];
+
+    protected $casts = [
+        'is_tenant_user' => 'boolean',
+    ];
+
+    public function isTenantUser(): bool
+    {
+        return (bool) $this->is_tenant_user;
+    }
 
     protected static function booted()
     {

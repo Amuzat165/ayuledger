@@ -17,6 +17,7 @@
             <file>./tests/Unit/EnglishSidebarTranslationsTest.php</file>
             <file>./tests/Unit/TenantResourceLimitsTest.php</file>
             <file>./tests/Unit/SubscriptionAccessTest.php</file>
+            <file>./tests/Unit/TenantUserLoginTest.php</file>
         </testsuite>
     </testsuites>
     <coverage processUncoveredFiles="true">
