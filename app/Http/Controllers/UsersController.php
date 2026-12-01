@@ -70,7 +70,7 @@ class UsersController extends Controller
         $this->ensureTenantAdmin();
         $request->validate([
             'name' => 'required|string|max:255',
-            'email' => 'required|string|email|max:255|unique:users',
+            'email' => 'required|string|email|max:255',
             'password' => 'required|string|min:1|confirmed',
             'role_manage_id' => 'required|min:1'
         ]);

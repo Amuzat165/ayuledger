@@ -4,8 +4,6 @@ namespace App\Http\Controllers;
 
 use App\BankCash;
 use Illuminate\Http\Request;
-use Illuminate\Validation\Rule;
-
 use Barryvdh\DomPDF\Facade as PDF;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Session;
@@ -56,12 +54,7 @@ class BankCashController extends Controller
     public function store(Request $request)
     {
         $request->validate([
-            'name' => [
-                'required',
-                'string',
-                Rule::unique('bank_cashes', 'name')
-                    ->where('business_id', auth()->user()->business_id),
-            ],
+            'name' => ['required', 'string'],
         ]);
         $this->parentModel::create([
             'name' => $request->name,
@@ -119,9 +112,6 @@ class BankCashController extends Controller
             'name' => [
                 'sometimes',
                 'string',
-                Rule::unique('bank_cashes', 'name')
-                    ->where('business_id', auth()->user()->business_id)
-                    ->ignore($id),
             ],
         ]);
         $items = $this->parentModel::find($id);

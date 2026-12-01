@@ -10,7 +10,6 @@ use App\Helpers\ControllerHelper;
 use App\Http\Requests\StoreCustomerRequest;
 use Illuminate\Http\Request;
 use App\IncomeExpenseType;
-use Illuminate\Validation\Rule;
 
 class CustomerController extends Controller
 {
@@ -125,7 +124,7 @@ class CustomerController extends Controller
         $validated = $request->validate([
             'branch_id' => 'required|exists:branches,id',
             'name' => 'required',
-            'email' => ['required', 'email', Rule::unique('customers', 'email')->ignore($customer->id)],
+            'email' => ['required', 'email'],
             'phone' => 'required',
             'address' => 'required',
             'income_expense_type_id' => 'required|exists:income_expense_types,id',

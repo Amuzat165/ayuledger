@@ -181,8 +181,8 @@ class LanguageController extends Controller
     public function update(Request $request, $id)
     {
         $request->validate([
-            'name' => 'sometimes|string|unique:languages,name,' . $id,
-            'code' => 'required|string|alpha_dash|unique:languages,code,' . $id,
+            'name' => 'sometimes|string',
+            'code' => 'required|string|alpha_dash',
             'country_name' => 'required|string'
         ]);
 

@@ -117,7 +117,7 @@ class RoleManageController extends Controller
     public function store(Request $request)
     {
         $request->validate([
-            'name' => 'required|unique:role_manages,name',
+            'name' => 'required',
         ]);
         $content = array(
             'User' => $this->arrangeRoleItem($request->user, 'User '),
@@ -237,7 +237,7 @@ class RoleManageController extends Controller
     public function update(Request $request, $id)
     {
         $request->validate([
-            'name' => 'required | unique:role_manages,name,' . $id,
+            'name' => 'required',
         ]);
         $item = $this->parentModel::find($id);
         $existingContent = json_decode($item->content, true) ?: [];

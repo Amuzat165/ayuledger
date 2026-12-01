@@ -12,7 +12,6 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Session;
-use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
 use Symfony\Component\HttpKernel\Exception\HttpException;
 
@@ -190,10 +189,10 @@ class BranchController extends Controller
     {
         $tenantId = $this->tenantId($request);
         $validated = $request->validate([
-            'name' => ['required', 'string', Rule::unique('branches', 'name')],
+            'name' => ['required', 'string'],
             'location' => ['nullable', 'string'],
             'description' => ['nullable', 'string'],
-        ], ['name.unique' => 'A branch with this name already exists.']);
+        ]);
 
         \DB::transaction(function () use ($validated, $tenantId) {
             $business = BusinessSetting::where('tenant_id', $tenantId)->lockForUpdate()->first();
@@ -238,10 +237,10 @@ class BranchController extends Controller
         $tenantId = $this->tenantId($request);
         $item = $this->findForTenant($request, $id);
         $validated = $request->validate([
-            'name' => ['sometimes', 'required', 'string', Rule::unique('branches', 'name')->ignore($item->getKey())],
+            'name' => ['sometimes', 'required', 'string'],
             'location' => ['sometimes', 'nullable', 'string'],
             'description' => ['sometimes', 'nullable', 'string'],
-        ], ['name.unique' => 'A branch with this name already exists.']);
+        ]);
 
         foreach (['name', 'location', 'description'] as $field) {
             if (array_key_exists($field, $validated)) {

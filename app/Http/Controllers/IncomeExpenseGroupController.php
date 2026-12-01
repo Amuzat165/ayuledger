@@ -61,7 +61,7 @@ class IncomeExpenseGroupController extends Controller
     public function store(Request $request)
     {
         $request->validate([
-            'name' => 'required|string|unique:income_expense_groups',
+            'name' => 'required|string',
         ]);
         $this->parentModel::create([
             'name' => $request->name,
@@ -117,7 +117,7 @@ class IncomeExpenseGroupController extends Controller
     public function update(Request $request, $id)
     {
         $request->validate([
-            'name' => 'sometimes|string|unique:income_expense_groups,name,' . $id
+            'name' => 'sometimes|string'
         ]);
         $items = $this->parentModel::find($id);
         $items->name = $request->name;

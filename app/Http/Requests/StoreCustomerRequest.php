@@ -26,7 +26,7 @@ class StoreCustomerRequest extends FormRequest
         return [
             'branch_id' => 'required|exists:branches,id',
             'name' => ['required'],
-            'email' => ['required', 'email', 'unique:customers'], // hi@x.io
+            'email' => ['required', 'email'],
             'phone' => ['required', 'min:10'],
             'address' => ['required'],
             'income_expense_type_id' => ['required', 'exists:income_expense_types,id'],

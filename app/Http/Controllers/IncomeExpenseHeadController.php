@@ -85,7 +85,7 @@ class IncomeExpenseHeadController extends Controller
     public function store(Request $request)
     {
         $request->validate([
-            'name' => 'required|string|unique:income_expense_heads',
+            'name' => 'required|string',
             'income_expense_type_id' => 'required|numeric|min:1',
             'income_expense_group_id' => 'required|numeric|min:1',
         ]);
@@ -145,7 +145,7 @@ class IncomeExpenseHeadController extends Controller
     public function update(Request $request, $id)
     {
         $request->validate([
-            'name' => 'sometimes|string|unique:income_expense_heads,name,' . $id,
+            'name' => 'sometimes|string',
             'income_expense_type_id' => 'required|numeric|min:1',
             'income_expense_group_id' => 'required|numeric|min:1',
         ]);
