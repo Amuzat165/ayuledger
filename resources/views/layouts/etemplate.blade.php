@@ -8,13 +8,26 @@
     <meta name="keywords"
         content="account, Accounting Software, balance sheet, cash flow, Cost Of Revenue, fixed asset schedule, ledger, multi branch, Profit Or Loss Account, receive payment, trial balance">
     <meta name="description"
-        content="E-Account is a dynamic, open source, easy to use, user friendly web base application. Which is built in PHP – MySQL">
+        content="Sales, purchases, banking, inventory, payroll and 17 financial reports in one secure cloud workspace. AYULEDGERS — accounting that lives on.">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="AYULEDGERS">
+    <meta property="og:title" content="AYULEDGERS — Your books. Balanced. Forever.">
+    <meta property="og:description" content="Cloud accounting for growing businesses: sales, purchases, banking, inventory and 17 reports in one workspace.">
+    <meta property="og:url" content="https://ayuledgers.com/login">
+    <meta property="og:image" content="https://ayuledgers.com/images/ayuledgers-share.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="AYULEDGERS accounting dashboard">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="AYULEDGERS — Your books. Balanced. Forever.">
+    <meta name="twitter:description" content="Cloud accounting for growing businesses: sales, purchases, banking, inventory and 17 reports in one workspace.">
+    <meta name="twitter:image" content="https://ayuledgers.com/images/ayuledgers-share.jpg">
     <!-- End -->
 
     <!-- CSRF Token -->
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>@yield('title', 'Welcome To | ' . Config::get('settings.company_name'))</title>
+    <title>AYULEDGERS | Cloud Accounting Software for Growing Businesses</title>
     @include('shared.favicon')
     <link rel="stylesheet" type="text/css"
         href="{{ asset('asset/layout/fonts/font-awesome-4.7.0/css/font-awesome.min.css') }}">

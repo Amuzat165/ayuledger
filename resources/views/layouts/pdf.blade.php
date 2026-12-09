@@ -9,7 +9,7 @@
     <meta name="keywords"
         content="account, Accounting Software, balance sheet, cash flow, Cost Of Revenue, fixed asset schedule, ledger, multi branch, Profit Or Loss Account, receive payment, trial balance">
     <meta name="description"
-        content="E-Account is a dynamic, open source, easy to use, user friendly web base application. Which is built in PHP – MySQL">
+        content="AYULEDGERS is a secure cloud accounting workspace for sales, purchases, banking, inventory, payroll and financial reporting.">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <!-- Company favicon-->
     @include('shared.favicon')

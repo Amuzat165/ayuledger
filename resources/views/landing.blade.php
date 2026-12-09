@@ -9,9 +9,22 @@
     @endphp
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="AYULEDGERS brings accounting, invoices, inventory and business operations together in one clear workspace.">
+    <meta name="description" content="Sales, purchases, banking, inventory, payroll and 17 financial reports in one secure cloud workspace. AYULEDGERS — accounting that lives on.">
     <meta name="theme-color" content="#0f2a56">
-    <title>AYULEDGERS | Business made clear</title>
+    <title>AYULEDGERS | Cloud Accounting Software for Growing Businesses</title>
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="AYULEDGERS">
+    <meta property="og:title" content="AYULEDGERS — Your books. Balanced. Forever.">
+    <meta property="og:description" content="Cloud accounting for growing businesses: sales, purchases, banking, inventory and 17 reports in one workspace.">
+    <meta property="og:url" content="https://ayuledgers.com/">
+    <meta property="og:image" content="https://ayuledgers.com/images/ayuledgers-share.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="AYULEDGERS accounting dashboard">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="AYULEDGERS — Your books. Balanced. Forever.">
+    <meta name="twitter:description" content="Cloud accounting for growing businesses: sales, purchases, banking, inventory and 17 reports in one workspace.">
+    <meta name="twitter:image" content="https://ayuledgers.com/images/ayuledgers-share.jpg">
     @if($hasFavicon)<link rel="icon" href="data:{{ \Illuminate\Support\Facades\Storage::disk('public')->mimeType($faviconPath) }};base64,{{ base64_encode(\Illuminate\Support\Facades\Storage::disk('public')->get($faviconPath)) }}">@endif
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
